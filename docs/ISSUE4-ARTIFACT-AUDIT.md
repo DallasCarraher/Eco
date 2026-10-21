@@ -1,6 +1,8 @@
 # Experiment storage audit and serial handoff — 2026-10-21
 
-Audit only; **no cleanup or execution has been authorized or performed**.
+The user approved the prepared cleanup after the initial audit. **Candidate A
+is complete**; the execution record below supersedes the initial approval gate.
+No diagnostic execution was authorized or performed as part of this cleanup.
 No game, replay, build, capture, trace, emulator, merge or cross-session message
 was started. No applicable AGENTS.md was present in either checkout or ancestor.
 The audit branch is `codex/issue-4-artifact-audit`, based on merged corrections
@@ -118,7 +120,7 @@ The 98 available Q-image captures still match their recorded hashes; requested
 5/10/15/20 captures remain absent. Prefix equality is partial, not whole-chain
 or independent correctness. This audit changes no expectations or tolerances.
 
-## Concrete cleanup candidate A — approval required
+## Concrete cleanup candidate A — approved and completed
 
 **Only** the 3,294 exact file paths in the private `candidate-A.json` allowlist:
 loose `.o` files below `I/build/issue4/CMakeFiles/ps2{game,runtime}.dir/` and
@@ -160,14 +162,13 @@ owner/process/lock checks:
    APFS sharing discrepancy. A partial interruption leaves remaining objects
    alone and is recorded explicitly.
 
-The prepared prune command below is a reviewable plan, **not executed**. It
+The approved prune command below was executed once on 2026-10-21. It
 checks the exact manifest digest, obtains the common lock and revalidates every
 candidate/archive before unlinking anything. Renew owner/process checks first;
 locking does not stop noncooperating build tools.
 
 ```sh
 python3 /Users/dallascarraher/Developer/Eco-artifact-audit/local/artifact-audit-20261021/candidate_prune.py --approved-manifest-sha256 328ace45a62b46118b3e38fe1c29c64e323ffef0b65db49f604a0ea3126a2e36
-  --approved-manifest-sha256 328ace45a62b46118b3e38fe1c29c64e323ffef0b65db49f604a0ea3126a2e36
 ```
 
 Exact restore command, prepared but **not run**:
@@ -250,6 +251,69 @@ its separate task must identify emulator, BIOS and configuration before any
 capture. Their availability was not audited here. Neither task may infer
 correctness from agreement between Eco paths.
 
-Approval requested only for candidate A's exact allowlist. This is optional:
-leaving it untouched is safe. Approval does not resolve the shared-scope deficit,
-increase the cap, authorize other cleanup, or start coverage/reference runs.
+The initial candidate-A approval gate is satisfied. Broad cleanup approval
+does not reset the shared cap or authorize game/rebuild execution contrary to
+the original task's limits. No further cleanup or cross-session execution was
+started. The final accounting and remaining prerequisite follow.
+
+
+## Approved cleanup execution and final accounting
+
+The user approved the exact cleanup and necessary work within the original
+preservation scope. At 19:08 UTC, the existing worktree revisions and clean
+states were unchanged. Renewed process, open-file and lock inspections found
+no active Eco diagnostic/build/emulator or build/lock consumer. No new
+AGENTS.md was present. The approved allowlist digest remains
+`328ace45a62b46118b3e38fe1c29c64e323ffef0b65db49f604a0ea3126a2e36`.
+
+Before mutation, all **28,274** original inventory entries were reverified,
+and all candidate/archive hashes were checked again. The prepared prune
+command acquired the common exclusive flock and removed exactly **3,294**
+regular, singly linked objects. It removed no directories and ran no builds.
+Afterward, all **24,980 noncandidate entries** were rehashed/re-statted against
+the initial inventory: **zero content or identity changes**. All selected
+objects are absent. The four restore archives and both table objects remain;
+all primary-checkout files, generated sources, binaries, completed batches,
+snapshots, captures, logs and provenance remain unchanged.
+
+| Result | Bytes |
+| --- | ---: |
+| Exact logical storage removed | 209,538,888 (199.83 MiB) |
+| Removed objects' allocated block sum | 216,854,528 |
+| Observed available-space increase during cleanup | 197,574,656 (188.42 MiB) |
+| Combined local/build/generated retention after cleanup | 3,082,196,464 |
+| Audit metadata including post-cleanup ledger | 13,461,781 |
+| Final shared logical retention | **3,095,658,245 (2.883 GiB)** |
+| Remaining shared allowance | **−948,174,597 (904.25 MiB deficit)** |
+| Free disk at final allocation measurement | 30,090,526,720 (28.02 GiB) |
+
+The observed free-space delta is system-wide; background allocation and APFS
+sharing/snapshots prevent attributing it exclusively to unlinking. There was
+no archive/extraction staging peak: deletion reduced retention directly,
+with only small audit records added. Historical peak uncertainty remains.
+Exact restore remains the two commands above, requiring a 256 MiB reserve;
+they were not run because doing so would undo the approved saving.
+
+The initial ledger is retained as history. The authoritative current ledger
+is `A/local/artifact-audit-20261021/post-cleanup-allocation.json`; the complete
+operation/result record is `approved-cleanup.json` in the same directory.
+The initial inventory and exact allowlist remain available for restoration
+and verification. Original worktree Git states remain clean.
+
+The investigation-only historical scope is now 1,818,887,986 bytes, leaving
+315,133,881 bytes (300.54 MiB) after audit metadata. That figure still excludes
+primary-checkout retention; it is **not** new shared admission capacity.
+The combined scope remains over cap, so coverage/reference effective execution
+allocations remain **zero**, with the previously documented serial envelope
+conditional. No game subprocess time was added; the time debit/reserves are
+unchanged. Read-only evidence analysis and experiment design can proceed.
+
+No independent archival destination was available. Additional recoverable
+build material exists, but primary builds belong to the preserved issue-1
+worktree and further CMake metadata includes build provenance. Removing these
+without a reviewed preservation/dependency plan would exceed the evidence
+protection established here. Deleting protected captures, source or binaries,
+or silently excluding primary storage, is not a budget remedy. The precise
+remaining prerequisite is an explicit resolution of the original accounting
+scope, or a capacity-verified archival destination with a further exact
+preservation plan. The numeric cap has not been increased.
